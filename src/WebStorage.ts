@@ -37,7 +37,12 @@ export default class WebStorage extends StorageMap<[string, any]> {
     return result ? this.deserialize(result) : result
   }
   has(key: string): boolean {
-    return Array.from(this.keys()).includes(key)
+    for (const storedKey of this.keys()) {
+      if (storedKey === key) {
+        return true
+      }
+    }
+    return false
   }
   delete(key: string) {
     return this.store.removeItem(key)
